@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7 World Summits - Portal Informasi Jalur Pendakian & Reservasi</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="hero-header">
+    <div id="userNavAuth" class="header-auth-topright">
+      <a class="nav-btn" href="login.html">Login</a>
+      <a class="nav-btn" href="login.html?mode=register">Daftar</a>
+    </div>
+
+    <img class="brand-logo-top" src="logo.jpeg" alt="Logo 7 World Summits" />
+    <div class="hero-badge">Expedition &amp; Route Portal</div>
+    <h1>7 World Summits</h1>
+    <p>Portal Informasi Jalur Pendakian &amp; Reservasi Tujuh Puncak Tertinggi</p>
+
+    <nav class="top-nav">
+      <a class="nav-btn active" href="index.html">Beranda &amp; Info Jalur</a>
+      <a class="nav-btn" href="reservasi.html">Simulasi Biaya &amp; Reservasi</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="section-block">
+      <h2 class="section-title">Destinasi 7 Summits Dunia</h2>
+      <div id="summitsGrid" class="summits-grid"></div>
+    </section>
+
+    <section class="section-block">
+      <h2 class="section-title">Daftar Tarif Simaksi &amp; Paket Open Trip</h2>
+      <div class="mode-tabs">
+        <button class="tab-btn active" type="button" data-tariff-mode="pendakian" onclick="renderTariffMode('pendakian')">
+          Pendakian &amp; Camp (Durasi Standar)
+        </button>
+        <button class="tab-btn" type="button" data-tariff-mode="trip" onclick="renderTariffMode('trip')">
+          Trip (Harian)
+        </button>
+      </div>
+      <div class="card-box table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kode Paket</th>
+              <th>Destinasi Gunung</th>
+              <th>Ketinggian</th>
+              <th>Durasi</th>
+              <th>Tarif per Orang</th>
+              <th>Fasilitas Utama</th>
+            </tr>
+          </thead>
+          <tbody id="tariffTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <h2 class="section-title">Perlengkapan Wajib Pendaki (SOP Keamanan)</h2>
+      <div id="sopGrid" class="sop-grid"></div>
+    </section>
+
+    <div class="cta-footer">
+      <a class="btn-primary" href="reservasi.html" style="text-decoration:none; padding:12px 22px; display:inline-block;">
+        Lanjut ke Simulasi Biaya &amp; Reservasi →
+      </a>
+    </div>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

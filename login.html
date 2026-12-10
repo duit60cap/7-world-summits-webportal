@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akun Pendaki - 7 World Summits</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="auth-wrapper card-box" style="max-width:460px;">
+    <div class="auth-header-logo">
+      <img class="brand-logo-top" src="logo.jpeg" alt="Logo 7 World Summits" />
+      <div>
+        <div class="auth-header-title">7 World Summits</div>
+        <div class="auth-header-sub">Expedition &amp; Route Portal</div>
+      </div>
+    </div>
+
+    <div class="mode-tabs" style="margin-bottom:16px;">
+      <button id="tabLoginBtn" class="tab-btn active" type="button" onclick="switchAuthTab('login')">
+        Login Pendaki
+      </button>
+      <button id="tabRegisterBtn" class="tab-btn" type="button" onclick="switchAuthTab('register')">
+        Daftar Akun
+      </button>
+    </div>
+
+    <div id="loginPanel">
+      <h2 class="section-title">Login Pendaki</h2>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">
+        Masuk menggunakan email dan password akun 7 World Summits Anda.
+      </p>
+      <form id="userLoginForm" novalidate>
+        <div class="form-group">
+          <label for="loginEmail">Email</label>
+          <input id="loginEmail" type="email" class="form-control" placeholder="nama@email.com" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" class="form-control" placeholder="Minimal 6 karakter" required />
+        </div>
+        <button class="btn-primary" type="submit" style="width:100%;">Masuk ke Beranda</button>
+      </form>
+    </div>
+
+    <div id="registerPanel" style="display:none;">
+      <h2 class="section-title">Daftar Akun Pendaki</h2>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">
+        Belum punya akun? Lengkapi data di bawah ini dengan format yang valid.
+      </p>
+      <form id="userRegisterForm" novalidate>
+        <div class="form-group">
+          <label for="regName">Nama Lengkap</label>
+          <input id="regName" type="text" class="form-control" placeholder="Masukkan nama lengkap (min. 2 huruf)" required />
+        </div>
+
+        <div class="form-group">
+          <label for="regEmail">Email</label>
+          <input id="regEmail" type="email" class="form-control" placeholder="nama@email.com" required />
+        </div>
+
+        <div class="form-group">
+          <label for="regPassword">Password</label>
+          <input id="regPassword" type="password" class="form-control" minlength="6" placeholder="Minimal 6 karakter" required />
+        </div>
+
+        <div class="form-group">
+          <label for="regCountry">Asal Negara</label>
+          <select id="regCountry" class="form-control" required>
+            <option value="Indonesia" data-dial="+62" data-example="81234567890" data-pattern="^[0-9]{8,13}$" data-format="81234567890 (8–13 digit tanpa 0 di depan)">Indonesia (+62)</option>
+            <option value="Amerika Serikat" data-dial="+1" data-example="2025550199" data-pattern="^[0-9]{10}$" data-format="2025550199 (10 digit area + nomor)">Amerika Serikat (+1)</option>
+            <option value="Inggris" data-dial="+44" data-example="7700900123" data-pattern="^[0-9]{9,10}$" data-format="7700900123 (9–10 digit tanpa 0 awal)">Inggris / UK (+44)</option>
+            <option value="Jepang" data-dial="+81" data-example="9012345678" data-pattern="^[0-9]{9,10}$" data-format="9012345678 (9–10 digit tanpa 0 awal)">Jepang (+81)</option>
+            <option value="Australia" data-dial="+61" data-example="412345678" data-pattern="^[0-9]{9}$" data-format="412345678 (9 digit tanpa 0 awal)">Australia (+61)</option>
+            <option value="Jerman" data-dial="+49" data-example="15123456789" data-pattern="^[0-9]{7,12}$" data-format="15123456789 (7–12 digit)">Jerman (+49)</option>
+            <option value="Nepal" data-dial="+977" data-example="9841234567" data-pattern="^[0-9]{10}$" data-format="9841234567 (10 digit)">Nepal (+977)</option>
+            <option value="Argentina" data-dial="+54" data-example="91123456789" data-pattern="^[0-9]{10,11}$" data-format="91123456789 (10–11 digit)">Argentina (+54)</option>
+            <option value="Tanzania" data-dial="+255" data-example="712345678" data-pattern="^[0-9]{9}$" data-format="712345678 (9 digit)">Tanzania (+255)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="regPhone">Nomor Telepon (Sesuai Format Negara)</label>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <input id="regDialCode" type="text" class="form-control" style="max-width:78px; text-align:center; font-weight:700;" value="+62" readonly />
+            <input id="regPhone" type="text" class="form-control" placeholder="81234567890" required />
+          </div>
+          <small id="regPhoneHint" style="display:block; margin-top:5px; font-size:12px; color:var(--muted);">
+            Format Indonesia (+62): 81234567890 (8–13 digit tanpa 0 di depan)
+          </small>
+        </div>
+
+        <button class="btn-primary" type="submit" style="width:100%;">Daftar &amp; Masuk</button>
+      </form>
+    </div>
+
+    <div style="margin-top:14px; text-align:center;">
+      <a href="index.html" style="font-size:13px; color:var(--accent);">← Kembali ke Beranda</a>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

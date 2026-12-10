@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulasi Biaya &amp; Reservasi - 7 World Summits</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="hero-header">
+    <div id="userNavAuth" class="header-auth-topright">
+      <a class="nav-btn" href="login.html">Login</a>
+      <a class="nav-btn" href="login.html?mode=register">Daftar</a>
+    </div>
+
+    <img class="brand-logo-top" src="logo.jpeg" alt="Logo 7 World Summits" />
+    <div class="hero-badge">Sistem Kalkulasi &amp; Booking</div>
+    <h1>Simulasi Biaya &amp; Reservasi Trip</h1>
+    <p>Hitung estimasi anggaran dan susun rencana perjalanan pendakian Anda</p>
+
+    <nav class="top-nav">
+      <a class="nav-btn" href="index.html">Beranda &amp; Info Jalur</a>
+      <a class="nav-btn active" href="reservasi.html">Simulasi Biaya &amp; Reservasi</a>
+    </nav>
+  </header>
+
+  <main class="container two-col">
+    <section class="card-box">
+      <h2 class="section-title">1. Generator Itinerary Harian</h2>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
+        Pilih jenis paket: mode <strong>Pendakian &amp; Camp</strong> mengikuti minimal durasi standar gunung, sedangkan <strong>Trip</strong> dapat diatur harian.
+      </p>
+
+      <div class="form-group">
+        <label for="daysInput">Durasi Pendakian (Hari)</label>
+        <input id="daysInput" type="number" class="form-control" min="1" value="7" />
+      </div>
+
+      <div style="display:flex; gap:10px; margin-bottom:16px;">
+        <button id="btnGenerateItinerary" class="btn-primary" type="button">Buat Jadwal</button>
+        <button id="btnResetItinerary" class="btn-secondary" type="button">Reset</button>
+      </div>
+
+      <h3 id="itineraryHeading" style="font-size:14px; color:var(--navy); margin-bottom:8px;"></h3>
+      <div id="itineraryList"></div>
+    </section>
+
+    <section class="card-box">
+      <h2 class="section-title">2. Form Reservasi &amp; Kalkulator</h2>
+      <form id="reservationForm">
+        <div class="form-group">
+          <label for="leaderName">Nama Ketua Rombongan</label>
+          <input id="leaderName" type="text" class="form-control" placeholder="Masukkan nama lengkap Anda" required />
+        </div>
+
+        <div class="form-group">
+          <label for="summitSelect">Pilih Paket Gunung (7 World Summits)</label>
+          <select id="summitSelect" class="form-control"></select>
+        </div>
+
+        <div class="form-group">
+          <label for="modeSelect">Jenis Paket (Trip Harian / Pendakian &amp; Camp)</label>
+          <select id="modeSelect" class="form-control">
+            <option value="pendakian">Pendakian &amp; Camp (Durasi Standar)</option>
+            <option value="trip">Trip (Harian)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="climbDate">Rencana Tanggal Pendakian</label>
+          <input id="climbDate" type="date" class="form-control" required />
+        </div>
+
+        <div class="form-group">
+          <label for="participantsInput">Jumlah Peserta (Diskon 10% jika ≥ 5 org, 15% jika ≥ 10 org)</label>
+          <input id="participantsInput" type="number" class="form-control" min="1" value="1" required />
+        </div>
+
+        <div class="form-group">
+          <label for="gearSelect">Tambahan Sewa Tenda &amp; Alat Masak Tim? (Tarif per orang)</label>
+          <select id="gearSelect" class="form-control">
+            <option value="no">Tidak (Bawa Sendiri)</option>
+            <option value="yes">Ya (Sewa Tenda &amp; Alat Masak Tim)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="promoInput">Kode Promo</label>
+          <input id="promoInput" type="text" class="form-control" placeholder="Masukkan kode promo" />
+        </div>
+
+        <div class="summary-box">
+          <div class="summary-row"><span>Mode &amp; Durasi:</span><strong id="sumModeLabel">-</strong></div>
+          <div class="summary-row"><span>Biaya Paket:</span><strong id="sumBasePax">Rp 0</strong></div>
+          <div class="summary-row"><span>Sewa Tenda &amp; Alat Masak:</span><strong id="sumGear">Rp 0</strong></div>
+          <div class="summary-row"><span>Diskon &amp; Promo:</span><strong id="sumDiscount">Rp 0</strong></div>
+          <div class="summary-total"><span>Estimasi Total:</span><span id="sumTotal">Rp 0</span></div>
+        </div>
+
+        <button class="btn-primary" type="submit" style="width:100%; margin-top:16px;">
+          Lanjut ke Pembayaran →
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <div id="prePaymentModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-title">Periksa Kembali Data Reservasi Anda</div>
+      <p class="modal-desc">
+        Pastikan seluruh informasi di bawah ini sudah benar sebelum masuk ke rincian &amp; pilihan pembayaran.
+      </p>
+      <div id="prePaymentSummary" class="gateway-detail-box"></div>
+      <div style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;">
+        <button id="btnCancelPrePayment" class="btn-secondary" type="button">Cek &amp; Ubah Lagi</button>
+        <button id="btnConfirmGoPayment" class="btn-primary" type="button">Ya, Sudah Benar &amp; Lanjut</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="requireAccountModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-title">Akun Pendaki Diperlukan</div>
+      <p class="modal-desc">
+        Anda harus memiliki akun dan login terlebih dahulu agar Invoice &amp; E-Ticket resmi dapat dikirimkan ke email terdaftar.
+      </p>
+      <div style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;">
+        <button id="btnCloseAccountModal" class="btn-secondary" type="button">Tutup</button>
+        <a href="login.html" class="btn-primary" style="text-decoration:none;">Login Akun</a>
+        <a href="login.html?mode=register" class="btn-secondary" style="text-decoration:none;">Daftar Akun</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

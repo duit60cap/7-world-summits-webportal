@@ -1,0 +1,658 @@
+:root {
+  --navy: #0b1f3a;
+  --navy-2: #12325b;
+  --accent: #1d6fd8;
+  --accent-hover: #1558b0;
+  --bg: #f3f6fa;
+  --card: #ffffff;
+  --text: #1c2838;
+  --muted: #5c6b7f;
+  --border: #dce3ec;
+  --success-bg: #e6f6ec;
+  --success-text: #136f38;
+  --warn-bg: #fff6e0;
+  --warn-text: #945c00;
+  --danger-bg: #fdeaea;
+  --danger-text: #a61b1b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+}
+
+/* Header & Navigasi User */
+.hero-header {
+  position: relative;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(11, 31, 58, 0.92) 0%,
+      rgba(18, 50, 91, 0.78) 50%,
+      rgba(11, 31, 58, 0.92) 100%
+    ),
+    url("../summits.jpg") center / cover no-repeat;
+  color: #fff;
+  padding: 26px 20px 22px;
+  text-align: center;
+  border-bottom: 4px solid var(--accent);
+}
+
+.header-auth-topright {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  z-index: 10;
+  display: flex;
+  gap: 8px;
+}
+
+@media (max-width: 700px) {
+  .header-auth-topright {
+    position: static;
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 10px;
+  }
+}
+
+.brand-logo-top {
+  display: block;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 8px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+.hero-badge {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.14);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.hero-header h1 {
+  font-size: 28px;
+  margin-bottom: 6px;
+}
+
+.hero-header p {
+  color: #d7e3f2;
+  font-size: 14px;
+}
+
+.top-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.nav-btn {
+  text-decoration: none;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.nav-btn.danger {
+  background: #b92b2b;
+  border-color: #b92b2b;
+}
+
+/* Container & Section */
+.container {
+  max-width: 1160px;
+  margin: 28px auto;
+  padding: 0 18px;
+}
+
+.section-block {
+  margin-bottom: 36px;
+}
+
+.section-title {
+  font-size: 20px;
+  color: var(--navy);
+  margin-bottom: 14px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--border);
+}
+
+/* Grid Destinasi 7 Summits (Kotak Persegi) */
+.summits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.summit-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 2px 8px rgba(11, 31, 58, 0.05);
+}
+
+.square-img-wrap {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #e6ecf5;
+  margin-bottom: 12px;
+}
+
+.square-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.status-pill {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.status-normal {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.status-waspada {
+  background: var(--warn-bg);
+  color: var(--warn-text);
+}
+
+.status-tutup {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+.summit-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+
+.summit-meta {
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.summit-desc {
+  font-size: 13px;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.summit-quota {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--navy);
+  background: #f4f7fb;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+/* Mode Switcher & Tabel */
+.mode-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  padding: 9px 16px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--navy);
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+
+.card-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(11, 31, 58, 0.05);
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+th {
+  background: var(--navy);
+  color: #fff;
+  text-align: left;
+  padding: 11px 12px;
+  font-size: 12px;
+  letter-spacing: 0.4px;
+}
+
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+tr:hover td {
+  background: #f8fafd;
+}
+
+/* SOP Perlengkapan */
+.sop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.sop-item {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.sop-sub {
+  display: block;
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+/* Form & Kalkulator Reservasi */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 20px;
+}
+
+@media (max-width: 860px) {
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 5px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #c7d2e0;
+  border-radius: 6px;
+  font-size: 14px;
+  background: #fff;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn-secondary {
+  background: #e8eef5;
+  color: var(--navy);
+  border: 1px solid #c7d2e0;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-danger {
+  background: #b92b2b;
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-danger:hover {
+  background: #961f1f;
+}
+
+.itinerary-item {
+  background: #f5f8fc;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.summary-box {
+  background: #f4f8ff;
+  border: 1px solid #bfd4f5;
+  border-radius: 8px;
+  padding: 14px;
+  margin-top: 14px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: 13.5px;
+  gap: 12px;
+}
+
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--navy);
+  padding-top: 8px;
+  border-top: 1px solid #bfd4f5;
+}
+
+/* Modal Pop-up & Simulasi Pembayaran */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 31, 58, 0.58);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 999;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 520px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 18px 40px rgba(11, 31, 58, 0.25);
+  border: 1px solid var(--border);
+}
+
+.modal-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.modal-desc {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.gateway-detail-box {
+  background: #f7f9fc;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  font-size: 13px;
+}
+
+.gateway-code {
+  display: inline-block;
+  margin-top: 6px;
+  font-family: Consolas, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+  background: #e6eef9;
+  padding: 5px 10px;
+  border-radius: 6px;
+}
+
+.eticket-box {
+  background: #f2fbf5;
+  border: 1px solid #b6e3c6;
+  border-radius: 10px;
+  padding: 16px;
+  margin-top: 14px;
+}
+
+/* Auth Pages */
+.auth-wrapper {
+  max-width: 420px;
+  margin: 40px auto;
+  padding: 0 16px;
+}
+
+.auth-header-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.auth-header-logo .brand-logo-top {
+  margin: 0;
+  border-color: var(--accent);
+}
+
+.auth-header-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.auth-header-sub {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Admin Layout */
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.admin-sidebar {
+  width: 265px;
+  background: var(--navy);
+  color: #fff;
+  padding: 20px 14px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.admin-lockup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.admin-lockup .brand-logo-top {
+  margin: 0;
+  width: 42px;
+  height: 42px;
+}
+
+.admin-lockup-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-brand {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.admin-sub {
+  font-size: 11.5px;
+  color: #b7c8de;
+  line-height: 1.3;
+  margin-top: 2px;
+}
+
+.admin-menu-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  margin-bottom: 6px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: #d6e2f0;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-menu-btn:hover,
+.admin-menu-btn.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.admin-main {
+  flex: 1;
+  padding: 24px;
+  overflow-x: auto;
+}
+
+.admin-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.kpi-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.kpi-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.kpi-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-top: 6px;
+}
+
+.cta-footer {
+  text-align: center;
+  margin: 28px 0 40px;
+}

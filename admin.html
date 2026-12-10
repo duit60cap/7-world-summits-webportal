@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Administrator - 7 World Summits</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div>
+        <div class="hero-badge" style="margin-bottom:10px;">ADMIN PANEL</div>
+        <div class="admin-lockup">
+          <img class="brand-logo-top" src="logo.jpeg" alt="Logo 7 World Summits" />
+          <div class="admin-lockup-text">
+            <div class="admin-brand">7 World Summits</div>
+            <div class="admin-sub">Sistem Manajemen Basecamp</div>
+          </div>
+        </div>
+
+        <button class="admin-menu-btn active" data-admin-tab="dashboard" onclick="switchAdminTab('dashboard')">
+          1. Dashboard Ringkasan
+        </button>
+        <button class="admin-menu-btn" data-admin-tab="reservations" onclick="switchAdminTab('reservations')">
+          2. Data Reservasi &amp; E-Ticket
+        </button>
+        <button class="admin-menu-btn" data-admin-tab="finance" onclick="switchAdminTab('finance')">
+          3. Laporan Keuangan &amp; Payment
+        </button>
+        <button class="admin-menu-btn" data-admin-tab="quota" onclick="switchAdminTab('quota')">
+          4. Manajemen Kuota &amp; Jalur
+        </button>
+        <button class="admin-menu-btn" data-admin-tab="promo" onclick="switchAdminTab('promo')">
+          5. Pengaturan Promo &amp; Tarif
+        </button>
+      </div>
+
+      <div style="margin-top:20px; display:flex; flex-direction:column; gap:8px;">
+        <a class="nav-btn" href="index.html?guest=1" target="_blank" rel="noopener noreferrer" style="text-align:center;">
+          Lihat Beranda User (Tab Baru)
+        </a>
+        <button class="nav-btn danger" type="button" onclick="localStorage.removeItem('w7s_admin_v1'); location.href='login-admin.html';">
+          Logout (Administrator)
+        </button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <div class="admin-topbar">
+        <div>
+          <strong style="color:var(--navy);">Panel Kendali Operasional 7 World Summits</strong>
+        </div>
+        <span class="status-pill status-normal" style="margin-bottom:0;">Status Sistem: Online</span>
+      </div>
+
+      <div id="adminContent"></div>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

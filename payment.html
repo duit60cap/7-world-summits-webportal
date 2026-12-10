@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Gateway - 7 World Summits</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="hero-header">
+    <div id="userNavAuth" class="header-auth-topright">
+      <a class="nav-btn" href="login.html">Login</a>
+      <a class="nav-btn" href="login.html?mode=register">Daftar</a>
+    </div>
+
+    <img class="brand-logo-top" src="logo.jpeg" alt="Logo 7 World Summits" />
+    <div class="hero-badge">International Checkout</div>
+    <h1>Pembayaran Reservasi 7 World Summits</h1>
+    <p>Selesaikan pembayaran ekspedisi untuk menerbitkan E-Ticket &amp; invoice</p>
+
+    <nav class="top-nav">
+      <a class="nav-btn" href="index.html">Beranda &amp; Info Jalur</a>
+      <button id="btnBackToReservation" class="nav-btn" type="button">Kembali ke Reservasi</button>
+    </nav>
+  </header>
+
+  <main class="container" style="max-width:700px;">
+    <section class="card-box" style="margin-bottom:20px;">
+      <h2 class="section-title">Ringkasan Tagihan</h2>
+      <div id="checkoutSummary"></div>
+    </section>
+
+    <section id="paymentFormSection" class="card-box">
+      <h2 class="section-title">Pilih Metode Pembayaran</h2>
+      <form id="paymentForm" novalidate>
+        <div class="form-group">
+          <label for="paymentMethod">Metode Pembayaran</label>
+          <select id="paymentMethod" class="form-control">
+            <option value="International Card (Visa / Mastercard)" data-cat="card">
+              International Card (Visa / Mastercard / Amex)
+            </option>
+            <option value="SWIFT / International Wire Transfer" data-cat="swift">
+              SWIFT / International Wire Transfer (USD / EUR / IDR)
+            </option>
+            <option value="PayPal / Global E-Wallet" data-cat="wallet">
+              PayPal / Global E-Wallet
+            </option>
+          </select>
+        </div>
+
+        <div id="gatewayInstructionBox" class="gateway-detail-box"></div>
+
+        <div id="gatewayExtraFields"></div>
+
+        <div class="form-group">
+          <label for="payerRef">Nama Pemegang Kartu / Referensi Pengirim</label>
+          <input id="payerRef" type="text" class="form-control" placeholder="Masukkan nama lengkap sesuai rekening/kartu" required />
+        </div>
+
+        <button class="btn-primary" type="submit" style="width:100%;">
+          Konfirmasi &amp; Bayar Sekarang
+        </button>
+      </form>
+    </section>
+
+    <section id="finalReceiptSection" class="card-box" style="display:none;"></section>
+  </main>
+
+  <div id="confirmPayModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-title">Konfirmasi Pembayaran</div>
+      <p class="modal-desc">
+        Apakah informasi pembayaran dan tagihan di bawah ini sudah yakin benar sebelum diproses?
+      </p>
+      <div id="confirmPayDetails" class="gateway-detail-box"></div>
+      <div style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;">
+        <button id="btnCancelPayModal" class="btn-secondary" type="button">Periksa Kembali</button>
+        <button id="btnProcessPayment" class="btn-primary" type="button">Ya, Proses Pembayaran</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="simulatingPayModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-title">Simulasi Otentikasi &amp; Penyelesaian Pembayaran</div>
+      <p id="simGatewayText" class="modal-desc">
+        Gunakan nomor/kode referensi pembayaran di bawah untuk menyelesaikan simulasi transaksi.
+      </p>
+      <div id="simGatewayBox" class="gateway-detail-box"></div>
+      <div class="form-group" style="margin-bottom:14px;">
+        <label for="simOtpOrRef">Kode OTP / Nomor Referensi Bukti Bayar (Simulasi)</label>
+        <input id="simOtpOrRef" type="text" class="form-control" placeholder="Masukkan kode / referensi" />
+      </div>
+      <div style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;">
+        <button id="btnCancelSimulation" class="btn-secondary" type="button">Batalkan</button>
+        <button id="btnCompleteSimulation" class="btn-primary" type="button">Konfirmasi Pembayaran Berhasil</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
